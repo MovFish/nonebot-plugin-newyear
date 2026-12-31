@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 已审核的版本号（例如 0.1.0，请选择对应的 v0.1.0 标签）
+        description: 版本号
         required: true
         type: string
 
