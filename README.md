@@ -2,7 +2,7 @@
 
 # nonebot-plugin-newyear
 
-全球跨年祝福
+新年祝福
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/license/mit/)
 [![PyPI](https://img.shields.io/pypi/v/nonebot-plugin-newyear.svg)](https://pypi.org/project/nonebot-plugin-newyear/)

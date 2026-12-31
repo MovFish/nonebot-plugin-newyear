@@ -9,7 +9,7 @@ from nonebot.plugin import PluginMetadata
 from .config import Config
 
 __plugin_meta__ = PluginMetadata(
-    name="全球跨年祝福",
+    name="新年祝福",
     description="在各时区迎来元旦零点时，向指定 QQ 群发送新年祝福。",
     usage="在 .env 中设置 NEWYEAR_ENABLE_GROUPS 为群号列表，重启后自动发送。默认关闭。",
     type="application",

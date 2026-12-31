@@ -1,6 +1,6 @@
 [project]
 name = "nonebot-plugin-newyear"
-version = "0.1.0"
+version = "0.1.1"
 description = "在各时区迎来元旦零点时，向指定 QQ 群发送新年祝福。"
 readme = "README.md"
 authors = [{ name = "MovFish" }]
