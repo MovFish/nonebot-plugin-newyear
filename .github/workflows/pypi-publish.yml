@@ -1,0 +1,62 @@
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 已审核的版本号（例如 0.1.0，请选择对应的 v0.1.0 标签）
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: '3.12'
+          enable-cache: false
+      - name: Check approved version and tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          test "$GITHUB_REF" = "refs/tags/v$VERSION"
+          test "$VERSION" = "$(uv version --short)"
+      - name: Build and validate distributions
+        run: |
+          uv build --no-sources
+          uvx twine check --strict dist/*
+      - name: Load the installed wheel without bot configuration
+        run: |
+          uv run --isolated --no-project --with dist/*.whl python -I - <<'PY'
+          import nonebot
+
+          nonebot.init(driver="~none")
+          plugin = nonebot.load_plugin("nonebot_plugin_newyear")
+          assert plugin and plugin.metadata and plugin.metadata.config
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

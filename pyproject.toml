@@ -1,0 +1,30 @@
+[project]
+name = "nonebot-plugin-newyear"
+version = "0.1.0"
+description = "在各时区迎来元旦零点时，向指定 QQ 群发送新年祝福。"
+readme = "README.md"
+authors = [{ name = "MovFish" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<4.0"
+keywords = ["nonebot2", "onebot", "newyear", "timezone"]
+classifiers = [
+    "Framework :: AsyncIO",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "nonebot2>=2.5.0",
+    "nonebot-adapter-onebot>=2.4.6",
+    "pydantic>=1.10,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/MovFish/nonebot-plugin-newyear"
+Repository = "https://github.com/MovFish/nonebot-plugin-newyear"
+Issues = "https://github.com/MovFish/nonebot-plugin-newyear/issues"
+
+[build-system]
+requires = ["poetry-core>=2.2"]
+build-backend = "poetry.core.masonry.api"
